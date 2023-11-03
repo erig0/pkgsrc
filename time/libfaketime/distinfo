@@ -1,0 +1,5 @@
+$NetBSD$
+
+BLAKE2s (libfaketime-0.9.14.tar.gz) = 8e1f512adfe12811ee4f7ff75a6d78c74976a30017c700efab80896f270a78c9
+SHA512 (libfaketime-0.9.14.tar.gz) = 0ed2b6de1efb21b1041e338aff8b7b6a93b4c471a6fa496446d0a692d74557ca1aa2011cfd62fe3ea7ed945181249c5feff02b7d9bbca0b76d97200ce7a954f3
+Size (libfaketime-0.9.14.tar.gz) = 158033 bytes
