@@ -3,3 +3,4 @@ man/man8/dnsmasq.8
 sbin/dnsmasq
 ${PLIST.dbus}share/examples/dnsmasq/dnsmasq-dbus.conf
 share/examples/dnsmasq/dnsmasq.conf.example
+share/dnsmasq/trust-anchors.conf

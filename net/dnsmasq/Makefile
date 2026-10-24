@@ -40,8 +40,15 @@ INSTALL_MAKE_FLAGS+=	LOCALEDIR="${PREFIX}/${PKGLOCALEDIR}"
 BUILD_MAKE_FLAGS+=	AWK="${AWK}"
 INSTALL_MAKE_FLAGS+=	AWK="${AWK}"
 
+SUBST_CLASSES+=		path
+SUBST_STAGE.path=	pre-build
+SUBST_MESSAGE.path=	Replacing trust-anchor paths.
+SUBST_FILES.path=	dnsmasq.conf.example
+SUBST_SED.path=		-e 's,^\#conf-file=.*trust-anchors.conf,\#conf-file=${PREFIX}/share/dnsmasq/trust-anchors.conf,'
+
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/dnsmasq.conf.example ${DESTDIR}${EGDIR}
+	${INSTALL_DATA} ${WRKSRC}/trust-anchors.conf ${DESTDIR}${PREFIX}/share/dnsmasq
 .if !empty(PKG_OPTIONS:Mdbus)
 	${INSTALL_DATA} ${WRKSRC}/dbus/dnsmasq.conf \
 		${DESTDIR}${EGDIR}/dnsmasq-dbus.conf
